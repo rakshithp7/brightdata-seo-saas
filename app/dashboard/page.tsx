@@ -1,6 +1,6 @@
 "use client";
 
-// import startScraping from "@/actions/startScraping";
+import startScraping from "@/actions/startScraping";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -13,7 +13,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Plus, BarChart3, FileText, Sparkles, Loader2 } from "lucide-react";
-// import ReportsTable from "@/components/ReportsTable";
+import ReportsTable from "@/components/ReportsTable";
 import { CountrySelector } from "@/components/CountrySelector";
 import { Authenticated, AuthLoading } from "convex/react";
 
@@ -29,14 +29,14 @@ function Dashboard() {
 
     setIsLoading(true);
     try {
-      //   const response = await startScraping(prompt, undefined, country);
-      //   if (response.ok) {
-      //     console.log(response.data);
-      //     const snapshotId = response.data.snapshot_id;
-      //     router.push(`/dashboard/report/${snapshotId}`);
-      //   } else {
-      //     console.error(response.error);
-      //   }
+      const response = await startScraping(prompt, undefined, country);
+      if (response.ok) {
+        console.log(response.data);
+        const snapshotId = response.data.snapshot_id;
+        router.push(`/dashboard/report/${snapshotId}`);
+      } else {
+        console.error(response.error);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -151,9 +151,9 @@ function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {/* <Authenticated>
+              <Authenticated>
                 <ReportsTable />
-              </Authenticated> */}
+              </Authenticated>
               <AuthLoading>
                 <div className="flex items-center justify-center">
                   <Loader2 className="w-6 h-6 animate-spin mr-2" />
