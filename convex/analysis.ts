@@ -62,7 +62,7 @@ export const runAnalysis = internalAction({
       console.log("Prompt saved for job:", args.jobId);
 
       const { object: seoReport } = await generateObject({
-        model: google("gemini-2.5-flash-lite"),
+        model: google("gemini-2.5-flash"),
         system: systemPrompt(),
         prompt: analysisPrompt,
         schema: seoReportSchema,
