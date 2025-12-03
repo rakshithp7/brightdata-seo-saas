@@ -15,12 +15,9 @@ import {
   Search,
   MessageSquare,
   BarChart3,
-  Zap,
-  Shield,
   CheckCircle,
   ArrowRight,
   Sparkles,
-  Globe,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -35,7 +32,7 @@ export default function Home() {
           <div className="text-center">
             <Badge className="mb-4 bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-blue-700 dark:text-blue-300 border-blue-500/30 hover:from-blue-500/30 hover:to-purple-500/30">
               <Sparkles className="w-3 h-3 mr-1 text-yellow-500" />
-              Powered by Bright Data & OpenAI
+              Powered by Bright Data & Gemini
             </Badge>
 
             <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
@@ -329,7 +326,7 @@ export default function Home() {
             <div className="flex items-center justify-center">
               <div className="flex items-center gap-2 text-lg font-semibold">
                 <MessageSquare className="w-6 h-6" />
-                OpenAI
+                Gemini
               </div>
             </div>
             <div className="flex items-center justify-center">
